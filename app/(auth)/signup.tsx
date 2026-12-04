@@ -2,7 +2,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, ActivityIndicator, Alert, Platform, ScrollView } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, ActivityIndicator, Platform, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DibsLogo } from '@/components/dibs-logo';
@@ -14,6 +14,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 export default function SignupScreen() {
   const router = useRouter();
@@ -36,15 +37,15 @@ export default function SignupScreen() {
 
   const handleCreateAccount = async () => {
     if (!email || !password || !fullName) {
-      Alert.alert('Error', 'Please fill in all fields');
+      appAlert('Error', 'Please fill in all fields');
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert('Error', "Passwords do not match");
+      appAlert('Error', "Passwords do not match");
       return;
     }
     if (!agreedToTerms) {
-      Alert.alert('Error', 'Please agree to the privacy policy');
+      appAlert('Error', 'Please agree to the privacy policy');
       return;
     }
     
@@ -75,7 +76,7 @@ export default function SignupScreen() {
         status: 'blocked',
         type: 'danger',
       });
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     }
     setIsLoading(false);
   };

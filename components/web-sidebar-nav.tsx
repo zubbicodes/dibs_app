@@ -11,6 +11,7 @@ import { useDemoSession } from '@/hooks/demo-session';
 import { useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 const NAV_ITEMS = [
   { label: 'Home', path: '/(tabs)' as const, match: '/(tabs)', icon: 'home' as const },
@@ -72,7 +73,7 @@ export function WebSidebarNav() {
     } catch (error) {
       console.error('Web upload failed:', error);
       if (typeof window !== 'undefined') {
-        window.alert('Failed to upload media.');
+        appAlert('Upload failed', 'Failed to upload media.');
       }
     } finally {
       setIsUploading(false);

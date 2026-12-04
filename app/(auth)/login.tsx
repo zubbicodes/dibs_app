@@ -2,7 +2,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useRouter } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, ActivityIndicator, Alert, Platform } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, ActivityIndicator, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DibsLogo } from '@/components/dibs-logo';
@@ -14,6 +14,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -81,7 +82,7 @@ export default function LoginScreen() {
                 disabled={isLoading}
                 onPress={async () => {
                   if (!email || !password) {
-                    Alert.alert('Error', 'Please enter email and password');
+                    appAlert('Error', 'Please enter email and password');
                     return;
                   }
                   setIsLoading(true);
@@ -107,7 +108,7 @@ export default function LoginScreen() {
                       status: 'blocked',
                       type: 'danger',
                     });
-                    Alert.alert('Login Failed', error.message);
+                    appAlert('Login Failed', error.message);
                   }
                   setIsLoading(false);
                 }}

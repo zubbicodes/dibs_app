@@ -4,7 +4,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   StyleSheet,
   TextInput,
@@ -19,6 +18,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 type VerificationState = 'authenticating' | 'code' | 'submitting' | 'approved' | 'failed';
 
@@ -116,7 +116,7 @@ export default function PushVerificationScreen() {
     }
 
     setState('approved');
-    Alert.alert('Approved', 'The web secure section is unlocked.', [
+    appAlert('Approved', 'The web secure section is unlocked.', [
       { text: 'Done', onPress: () => router.back() },
     ]);
   }, [challengeId, expectedCode, inputCode, router, user?.id]);

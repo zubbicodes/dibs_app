@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useState, useCallback, useEffect } from 'react';
 import { useFocusEffect } from 'expo-router';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
@@ -15,6 +15,7 @@ import { ResponsiveWrapper } from '@/components/responsive-wrapper';
 
 import { supabase } from '@/lib/supabase';
 import { downloadCsvInBrowser } from '@/lib/web-files';
+import { appAlert } from '@/lib/app-alert';
 
 type LogItem = {
   id: string;
@@ -79,7 +80,7 @@ export default function LogsScreen() {
   const exportLogs = async () => {
     try {
       if (logsList.length === 0) {
-        Alert.alert('No Logs', 'There are no logs to export.');
+        appAlert('No Logs', 'There are no logs to export.');
         return;
       }
       
@@ -120,7 +121,7 @@ export default function LogsScreen() {
           const base64Data = await FileSystem.readAsStringAsync(fileUri, { encoding: FileSystem.EncodingType.Base64 });
           const uri = await FileSystem.StorageAccessFramework.createFileAsync(permissions.directoryUri, fileName, 'text/csv');
           await FileSystem.writeAsStringAsync(uri, base64Data, { encoding: FileSystem.EncodingType.Base64 });
-          Alert.alert('Download Complete', 'Logs successfully saved to your device.');
+          appAlert('Download Complete', 'Logs successfully saved to your device.');
           
           const { data: { user } } = await supabase.auth.getUser();
           await supabase.from('logs').insert({
@@ -153,7 +154,7 @@ export default function LogsScreen() {
       }
     } catch (e) {
       console.error(e);
-      Alert.alert('Export Error', 'Failed to generate the `.csv` payload securely.');
+      appAlert('Export Error', 'Failed to generate the `.csv` payload securely.');
     }
   };
 

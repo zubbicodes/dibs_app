@@ -11,7 +11,6 @@ import { useIsFocused } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
     ActivityIndicator,
-    Alert,
     AppState,
     FlatList,
     Modal,
@@ -49,6 +48,7 @@ import { logPhoneDetectionEvent } from '@/lib/phone-detection-logger';
 import { MODEL_INPUT_SIZE, emptyPhoneDetectionResult, parsePhoneDetectionOutputs } from '@/lib/phone-detector';
 import { supabase } from '@/lib/supabase';
 import { downloadUrlInBrowser, getFilenameFromUrl } from '@/lib/web-files';
+import { appAlert } from '@/lib/app-alert';
 
 type Filter = 'all' | 'photos' | 'videos';
 type VaultItem = { id: string; uri: string; type: 'image' | 'video' };
@@ -308,7 +308,7 @@ export default function VaultScreen() {
 
       const { status } = await MediaLibrary.requestPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Permission needed', 'Please grant media library access to save files.');
+        appAlert('Permission needed', 'Please grant media library access to save files.');
         return;
       }
 
@@ -334,11 +334,11 @@ export default function VaultScreen() {
         type: 'success',
       });
 
-      Alert.alert('Saved', 'Media saved to your DIBS gallery.');
+      appAlert('Saved', 'Media saved to your DIBS gallery.');
       setActionItem(null);
     } catch (e) {
       console.error(e);
-      Alert.alert('Error', 'Failed to download media.');
+      appAlert('Error', 'Failed to download media.');
     } finally {
       setBusy(false);
     }
@@ -357,13 +357,13 @@ export default function VaultScreen() {
           setActionItem(null);
           return;
         }
-        Alert.alert('Unavailable', 'Sharing is not available in this browser.');
+        appAlert('Unavailable', 'Sharing is not available in this browser.');
         return;
       }
 
       const isAvailable = await Sharing.isAvailableAsync();
       if (!isAvailable) {
-        Alert.alert('Unavailable', 'Sharing is not available on this device.');
+        appAlert('Unavailable', 'Sharing is not available on this device.');
         return;
       }
 
@@ -379,7 +379,7 @@ export default function VaultScreen() {
       setActionItem(null);
     } catch (e) {
       console.error(e);
-      Alert.alert('Error', 'Failed to share media.');
+      appAlert('Error', 'Failed to share media.');
     } finally {
       setBusy(false);
     }
@@ -388,7 +388,7 @@ export default function VaultScreen() {
   const handleDelete = useCallback(() => {
     if (!actionItem) return;
     const toDelete = actionItem;
-    Alert.alert(
+    appAlert(
       'Delete media',
       'This file will be permanently removed from your vault.',
       [
@@ -415,7 +415,7 @@ export default function VaultScreen() {
               setActionItem(null);
             } catch (e) {
               console.error(e);
-              Alert.alert('Error', 'Failed to delete media.');
+              appAlert('Error', 'Failed to delete media.');
             } finally {
               setBusy(false);
             }

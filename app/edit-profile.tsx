@@ -9,7 +9,6 @@ import {
   TextInput,
   View,
   ActivityIndicator,
-  Alert,
   ScrollView,
   Platform,
 } from 'react-native';
@@ -23,6 +22,7 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 const DEFAULT_AVATAR = require('@/assets/images/face.png');
 
@@ -81,12 +81,12 @@ export default function EditProfileScreen() {
       if (uploadError) {
         // If bucket doesn't exist, alert user
         if (uploadError.message?.includes('bucket') || uploadError.message?.includes('not found')) {
-          Alert.alert(
+          appAlert(
             'Storage not ready',
             'Please create an "avatars" bucket in your Supabase Storage and make it public.'
           );
         } else {
-          Alert.alert('Upload failed', uploadError.message);
+          appAlert('Upload failed', uploadError.message);
         }
         setUploadingImage(false);
         return;
@@ -98,15 +98,15 @@ export default function EditProfileScreen() {
       if (publicUrl) {
         const { error } = await updateAvatar(publicUrl);
         if (error) {
-          Alert.alert('Error', error.message);
+          appAlert('Error', error.message);
         } else {
           setAvatarUri(publicUrl);
           await refreshUser();
-          Alert.alert('Updated', 'Profile picture updated successfully');
+          appAlert('Updated', 'Profile picture updated successfully');
         }
       }
     } catch (e: any) {
-      Alert.alert('Error', e?.message ?? 'Failed to upload image');
+      appAlert('Error', e?.message ?? 'Failed to upload image');
     } finally {
       setUploadingImage(false);
     }
@@ -114,12 +114,12 @@ export default function EditProfileScreen() {
 
   const handleSaveProfile = async () => {
     if (!fullName.trim()) {
-      Alert.alert('Error', 'Please enter your full name');
+      appAlert('Error', 'Please enter your full name');
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      Alert.alert('Error', 'Please enter a valid email address');
+      appAlert('Error', 'Please enter a valid email address');
       return;
     }
 
@@ -139,24 +139,24 @@ export default function EditProfileScreen() {
     setSavingProfile(false);
 
     if (errors.length > 0) {
-      Alert.alert('Update failed', errors.join('\n'));
+      appAlert('Update failed', errors.join('\n'));
     } else {
       await refreshUser();
-      Alert.alert('Saved', 'Profile updated successfully');
+      appAlert('Saved', 'Profile updated successfully');
     }
   };
 
   const handleChangePassword = async () => {
     if (!currentPassword || !newPassword || !confirmPassword) {
-      Alert.alert('Error', 'Please fill in all password fields');
+      appAlert('Error', 'Please fill in all password fields');
       return;
     }
     if (newPassword.length < 6) {
-      Alert.alert('Error', 'New password must be at least 6 characters');
+      appAlert('Error', 'New password must be at least 6 characters');
       return;
     }
     if (newPassword !== confirmPassword) {
-      Alert.alert('Error', 'New passwords do not match');
+      appAlert('Error', 'New passwords do not match');
       return;
     }
 
@@ -165,12 +165,12 @@ export default function EditProfileScreen() {
     setSavingPassword(false);
 
     if (error) {
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     } else {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      Alert.alert('Saved', 'Password changed successfully. Use your new password next time you sign in.');
+      appAlert('Saved', 'Password changed successfully. Use your new password next time you sign in.');
     }
   };
 

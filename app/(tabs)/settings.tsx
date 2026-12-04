@@ -5,7 +5,6 @@ import { useRouter } from 'expo-router';
 import { useState, useEffect } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Modal,
   Platform,
   Pressable,
@@ -28,6 +27,7 @@ import { useDemoSession } from '@/hooks/demo-session';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
 import { deleteEnrollment } from '@/lib/face-recognition';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 const SettingsScreen = () => {
   const router = useRouter();
@@ -68,7 +68,7 @@ const SettingsScreen = () => {
       setScreenshotProtectionEnabled(false);
       setPendingScreenshotDisable(false);
       setScreenshotModalVisible(false);
-      Alert.alert('Screen Protection Disabled', 'Screenshots and screen recordings are now allowed.');
+      appAlert('Screen Protection Disabled', 'Screenshots and screen recordings are now allowed.');
     }
   }, [isVaultVerified, pendingScreenshotDisable]);
 
@@ -86,7 +86,7 @@ const SettingsScreen = () => {
       setWatermarkEnabled(false);
       setPendingWatermarkDisable(false);
       setWatermarkModalVisible(false);
-      Alert.alert('Watermark Disabled', 'Media watermarks will no longer be displayed.');
+      appAlert('Watermark Disabled', 'Media watermarks will no longer be displayed.');
     }
   }, [isVaultVerified, pendingWatermarkDisable]);
 
@@ -136,7 +136,7 @@ const SettingsScreen = () => {
 
   const handleScreenshotToggle = async (value: boolean) => {
     if (Platform.OS === 'web') {
-      Alert.alert('Mobile only', 'Browsers cannot reliably block screenshots or screen recordings.');
+      appAlert('Mobile only', 'Browsers cannot reliably block screenshots or screen recordings.');
       return;
     }
     if (value === screenshotProtectionEnabled) return;

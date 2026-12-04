@@ -8,7 +8,6 @@ import {
   TextInput,
   View,
   ActivityIndicator,
-  Alert,
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,6 +20,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
+import { appAlert } from '@/lib/app-alert';
 
 type Stage = 'email' | 'otp';
 
@@ -46,11 +46,11 @@ export default function ForgotPasswordScreen() {
 
   const handleSendOtp = async () => {
     if (!email.trim()) {
-      Alert.alert('Error', 'Please enter your email address');
+      appAlert('Error', 'Please enter your email address');
       return;
     }
     if (!validateEmail(email.trim())) {
-      Alert.alert('Error', 'Please enter a valid email address');
+      appAlert('Error', 'Please enter a valid email address');
       return;
     }
 
@@ -59,7 +59,7 @@ export default function ForgotPasswordScreen() {
     setIsLoading(false);
 
     if (error) {
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     } else {
       setStage('otp');
     }
@@ -67,11 +67,11 @@ export default function ForgotPasswordScreen() {
 
   const handleVerifyOtp = async () => {
     if (!otp.trim()) {
-      Alert.alert('Error', 'Please enter the OTP');
+      appAlert('Error', 'Please enter the OTP');
       return;
     }
     if (otp.trim().length < 8) {
-      Alert.alert('Error', 'OTP must be 8 digits');
+      appAlert('Error', 'OTP must be 8 digits');
       return;
     }
 
@@ -80,7 +80,7 @@ export default function ForgotPasswordScreen() {
     setIsLoading(false);
 
     if (error) {
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     } else {
       // OTP verified and user is now signed in.
       // Navigate to reset-password screen to let them set a new password.
@@ -94,9 +94,9 @@ export default function ForgotPasswordScreen() {
     setIsLoading(false);
 
     if (error) {
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     } else {
-      Alert.alert('Sent', 'A new OTP has been sent to your email.');
+      appAlert('Sent', 'A new OTP has been sent to your email.');
     }
   };
 
