@@ -8,7 +8,6 @@ import {
   TextInput,
   View,
   ActivityIndicator,
-  Alert,
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,6 +20,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { useViewportDimensions } from '@/hooks/use-viewport-dimensions';
 import { ResponsiveWrapper } from '@/components/responsive-wrapper';
+import { appAlert } from '@/lib/app-alert';
 
 type Stage = 'form' | 'success';
 
@@ -43,15 +43,15 @@ export default function ResetPasswordScreen() {
 
   const handleUpdatePassword = async () => {
     if (!password || !confirmPassword) {
-      Alert.alert('Error', 'Please fill in both fields');
+      appAlert('Error', 'Please fill in both fields');
       return;
     }
     if (password.length < 6) {
-      Alert.alert('Error', 'Password must be at least 6 characters');
+      appAlert('Error', 'Password must be at least 6 characters');
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match');
+      appAlert('Error', 'Passwords do not match');
       return;
     }
 
@@ -60,7 +60,7 @@ export default function ResetPasswordScreen() {
     setIsLoading(false);
 
     if (error) {
-      Alert.alert('Error', error.message);
+      appAlert('Error', error.message);
     } else {
       // Sign the user out so they must log in again with the new password.
       await signOut();

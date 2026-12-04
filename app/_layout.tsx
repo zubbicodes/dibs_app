@@ -1,3 +1,4 @@
+import { AppAlertHost } from '@/components/app-alert-host';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Colors } from '@/constants/theme';
 import { DemoSessionProvider } from '@/hooks/demo-session';
@@ -54,6 +55,7 @@ export default function RootLayout() {
                 <PhoneDetectionProvider>
                   <WatermarkProvider>
                     <RootNavigator />
+                    <AppAlertHost />
                   </WatermarkProvider>
                 </PhoneDetectionProvider>
               </ScreenshotProtectionProvider>

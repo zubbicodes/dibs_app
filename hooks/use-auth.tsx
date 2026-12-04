@@ -1,6 +1,7 @@
 import type { Session, User } from '@supabase/supabase-js';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
+import { unregisterPushToken } from '@/lib/push-tokens';
 import { supabase } from '@/lib/supabase';
 
 type AuthContextValue = {
@@ -59,6 +60,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
 
       signOut: async () => {
+        try {
+          await unregisterPushToken();
+        } catch {
+          // Never block sign-out on push token cleanup.
+        }
         await supabase.auth.signOut();
       },
 

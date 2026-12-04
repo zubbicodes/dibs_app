@@ -17,6 +17,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { Platform } from 'react-native';
 
 import { useAuth } from '@/hooks/use-auth';
+import { registerPushToken as savePushToken } from '@/lib/push-tokens';
 import { supabase } from '@/lib/supabase';
 
 type VerificationNotificationData = Record<string, unknown>;
@@ -158,7 +159,6 @@ export function usePushVerification() {
     if (Platform.OS === 'web' || !user?.id) return;
 
     let cancelled = false;
-    const userId = user.id;
 
     async function registerPushToken() {
       try {
@@ -189,14 +189,7 @@ export function usePushVerification() {
         if (cancelled || !token) return;
 
         const platform = Platform.OS === 'ios' ? 'ios' : 'android';
-        const { error } = await supabase.from('push_tokens').upsert(
-          {
-            user_id: userId,
-            token,
-            platform,
-          },
-          { onConflict: 'token' }
-        );
+        const { error } = await savePushToken(token, platform);
 
         if (error) {
           console.warn('[PushVerification] Failed to save Expo push token:', error.message);

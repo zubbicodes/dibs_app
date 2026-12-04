@@ -8,7 +8,6 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Platform,
   Pressable,
   StyleSheet,
@@ -41,6 +40,7 @@ import {
   type FaceBounds,
 } from '@/lib/face-recognition';
 import { supabase } from '@/lib/supabase';
+import { appAlert } from '@/lib/app-alert';
 
 const CAPTURES_REQUIRED = 3;
 
@@ -202,15 +202,15 @@ function NativeEnrollScreen({
 
   const runEnrollment = useCallback(async () => {
     if (!user?.id) {
-      Alert.alert('Not signed in', 'Please sign in again to enroll.');
+      appAlert('Not signed in', 'Please sign in again to enroll.');
       return;
     }
     if (!model) {
-      Alert.alert('Model loading', 'Face model is still loading. Try again in a moment.');
+      appAlert('Model loading', 'Face model is still loading. Try again in a moment.');
       return;
     }
     if (!faceOk) {
-      Alert.alert('No face detected', 'Center your face in the circle first.');
+      appAlert('No face detected', 'Center your face in the circle first.');
       return;
     }
 
